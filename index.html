@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CODIM.ONLINE — Курсы программирования</title>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════ ШАПКА ═══════════ -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <span class="logo-icon">💻</span>
+      <div>
+        <span class="logo-title">CODIM</span><span class="logo-dot">.ONLINE</span>
+        <p class="logo-sub">Программирование для детей 5–17 лет</p>
+      </div>
+    </div>
+    <button class="btn-icon" id="searchToggleBtn" aria-label="Поиск" title="Поиск">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Строка поиска -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Поиск по курсам..." autocomplete="off" />
+      <button class="clear-btn" id="clearSearchBtn" aria-label="Очистить">✕</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero__content">
+    <div class="hero__badge">🏆 Более 10 000 учеников из 49 стран</div>
+    <h1 class="hero__title">Открываем мир<br/><span class="gradient-text">программирования</span></h1>
+    <p class="hero__desc">30+ направлений • Видео-уроки в записи • Поддержка куратора<br/>Дети 5–17 лет • С 2018 года</p>
+    <a href="https://codim.online/demo1/entrance" target="_blank" class="btn btn--primary hero__btn">
+      🎁 3 пробных урока бесплатно
+    </a>
+  </div>
+  <div class="hero__stats">
+    <div class="stat">
+      <span class="stat__num">10 000+</span>
+      <span class="stat__label">учеников</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num">30+</span>
+      <span class="stat__label">направлений</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num">с 2018</span>
+      <span class="stat__label">года</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ФИЛЬТРЫ ═══════════ -->
+<section class="filters-section" id="filtersSection">
+  <div class="filters" id="filtersList" role="tablist" aria-label="Категории курсов">
+    <!-- JS заполнит -->
+  </div>
+</section>
+
+<!-- ═══════════ СЧЁТЧИК И СОРТИРОВКА ═══════════ -->
+<div class="courses-meta" id="coursesMeta">
+  <span id="coursesCount" class="courses-count"></span>
+</div>
+
+<!-- ═══════════ СПИСОК КУРСОВ ═══════════ -->
+<main class="courses-grid" id="coursesGrid" role="main">
+  <!-- JS заполнит -->
+</main>
+
+<!-- ═══════════ ПУСТОЙ ЭКРАН ═══════════ -->
+<div class="empty-state" id="emptyState" hidden>
+  <div class="empty-state__emoji">🔍</div>
+  <h3>Ничего не найдено</h3>
+  <p>Попробуйте другой запрос или выберите другую категорию</p>
+  <button class="btn btn--secondary" onclick="resetSearch()">Сбросить</button>
+</div>
+
+<!-- ═══════════ МОДАЛЬНОЕ ОКНО КУРСА ═══════════ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Детали курса">
+  <div class="modal" id="modal">
+    <div class="modal__header">
+      <button class="modal__close" id="modalClose" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal__hero" id="modalHero"></div>
+    </div>
+    <div class="modal__body" id="modalBody">
+      <!-- JS заполнит -->
+    </div>
+    <div class="modal__footer" id="modalFooter">
+      <!-- JS заполнит -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════ НИЖНЯЯ ПОЛОСА КОНТАКТОВ ═══════════ -->
+<footer class="footer">
+  <p class="footer__title">Есть вопросы? Мы всегда на связи!</p>
+  <div class="footer__contacts">
+    <a href="https://wa.me/70000000000" target="_blank" class="footer__link footer__link--wa">
+      <span>📱</span> WhatsApp
+    </a>
+    <a href="https://t.me/codimonlinebot" target="_blank" class="footer__link footer__link--tg">
+      <span>✈️</span> Telegram-бот
+    </a>
+    <a href="https://vk.com/kidseducation" target="_blank" class="footer__link footer__link--vk">
+      <span>💙</span> ВКонтакте
+    </a>
+  </div>
+  <p class="footer__copy">© CODIM.ONLINE — Онлайн-школа программирования для детей</p>
+</footer>
+
+<script src="courses_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
