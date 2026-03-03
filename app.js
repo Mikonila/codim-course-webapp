@@ -18,7 +18,7 @@ if (tg) {
 }
 
 // ── State ─────────────────────────────────────────────────
-let currentCategory = 'all';
+let currentCategory = 'hits';
 let currentSearch   = '';
 let openCourseId    = null;
 
