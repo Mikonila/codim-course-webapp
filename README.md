@@ -2,7 +2,7 @@
 
 A Telegram Mini App (WebApp) with the course catalogue of the CODIM.ONLINE online programming school for kids. It opens inside Telegram from the school's bot and adapts to the user's Telegram theme.
 
-Live (GitHub Pages): https://prokhorzsk.github.io/codim-course-webapp/
+Live (GitHub Pages): https://prokhorzsk.github.io/Online-School-WebApp/
 
 ## Features
 
@@ -16,12 +16,18 @@ Live (GitHub Pages): https://prokhorzsk.github.io/codim-course-webapp/
 ## Run locally
 
 ```bash
-git clone https://github.com/prokhorzsk/codim-course-webapp.git
-cd codim-course-webapp
+git clone https://github.com/prokhorzsk/Online-School-WebApp.git
+cd Online-School-WebApp
 python -m http.server 8080         # open http://localhost:8080
 ```
 
-To open it inside Telegram, expose it over HTTPS (for example `ngrok http 8080`) and set the URL as the Mini App / menu button URL of your bot in @BotFather. A ready-made launcher bot is available in [mikonila.github.io/Telegram_apps/course_showcase](https://github.com/prokhorzsk/mikonila.github.io/tree/main/Telegram_apps/course_showcase).
+To open it inside Telegram, expose it over HTTPS (for example `ngrok http 8080`) and set the URL as the Mini App / menu button URL of your bot in @BotFather.
+
+## Security
+
+- **Content Security Policy**: scripts only from the app itself and `telegram.org`, no inline handlers, `object-src 'none'`, no form submissions
+- **Safe external links**: only `http(s)` URLs are opened (blocks `javascript:` / `data:` links); `rel="noopener noreferrer"` on all new-tab links
+- `Referrer-Policy: strict-origin-when-cross-origin`
 
 ## Structure
 
