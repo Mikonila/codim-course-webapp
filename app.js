@@ -200,14 +200,14 @@ function openModal(course) {
 
   // Footer
   modalFooter.innerHTML = `
-    <a href="${course.signupUrl}" target="_blank" class="btn btn--primary btn--full">
+    <a href="${course.signupUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full">
       📝 Записаться на курс
     </a>
     <div style="display:flex; gap:10px;">
-      <a href="${course.demoUrl}" target="_blank" class="btn btn--outline btn--full btn--small">
+      <a href="${course.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--full btn--small">
         🎁 Пробные уроки
       </a>
-      <a href="${course.infoUrl}" target="_blank" class="btn btn--secondary btn--full btn--small">
+      <a href="${course.infoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--full btn--small">
         📖 Подробнее
       </a>
     </div>
@@ -238,13 +238,26 @@ function closeModal() {
   }
 }
 
+// Only http(s) links are opened: blocks javascript:/data: URLs
+function isSafeUrl(url) {
+  try {
+    return ['https:', 'http:'].includes(new URL(url, window.location.href).protocol);
+  } catch (e) {
+    return false;
+  }
+}
+
 function openExternalLink(url) {
+  if (!isSafeUrl(url)) return;
   if (tg?.openLink) {
     tg.openLink(url);
   } else {
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
+
+// Reset button (no inline handlers, so CSP can forbid inline scripts)
+document.getElementById('resetSearchBtn')?.addEventListener('click', resetSearch);
 
 // ── Modal events ──
 modalClose.addEventListener('click', closeModal);

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>CODIM.ONLINE — Курсы программирования</title>
 
   <!-- Telegram WebApp SDK -->
@@ -52,7 +54,7 @@
     <div class="hero__badge">🏆 Более 10 000 учеников из 49 стран</div>
     <h1 class="hero__title">Открываем мир<br/><span class="gradient-text">программирования</span></h1>
     <p class="hero__desc">30+ направлений • Видео-уроки в записи • Поддержка куратора<br/>Дети 5–17 лет • С 2018 года</p>
-    <a href="https://codim.online/demo1/entrance" target="_blank" class="btn btn--primary hero__btn">
+    <a href="https://codim.online/demo1/entrance" target="_blank" rel="noopener noreferrer" class="btn btn--primary hero__btn">
       🎁 3 пробных урока бесплатно
     </a>
   </div>
@@ -96,7 +98,7 @@
   <div class="empty-state__emoji">🔍</div>
   <h3>Ничего не найдено</h3>
   <p>Попробуйте другой запрос или выберите другую категорию</p>
-  <button class="btn btn--secondary" onclick="resetSearch()">Сбросить</button>
+  <button class="btn btn--secondary" id="resetSearchBtn" type="button">Сбросить</button>
 </div>
 
 <!-- ═══════════ МОДАЛЬНОЕ ОКНО КУРСА ═══════════ -->
@@ -126,13 +128,13 @@
 <footer class="footer">
   <p class="footer__title">Есть вопросы? Мы всегда на связи!</p>
   <div class="footer__contacts">
-    <a href="https://wa.me/70000000000" target="_blank" class="footer__link footer__link--wa">
+    <a href="https://wa.me/70000000000" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--wa">
       <span>📱</span> WhatsApp
     </a>
-    <a href="https://t.me/codimonlinebot" target="_blank" class="footer__link footer__link--tg">
+    <a href="https://t.me/codimonlinebot" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--tg">
       <span>✈️</span> Telegram-бот
     </a>
-    <a href="https://vk.com/kidseducation" target="_blank" class="footer__link footer__link--vk">
+    <a href="https://vk.com/kidseducation" target="_blank" rel="noopener noreferrer" class="footer__link footer__link--vk">
       <span>💙</span> ВКонтакте
     </a>
   </div>
